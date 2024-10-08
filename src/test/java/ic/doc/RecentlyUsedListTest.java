@@ -29,7 +29,7 @@ public class RecentlyUsedListTest {
     }
 
     @Test
-    public void duplicateMovesItemToFront() {
+    public void duplicateMovesItemToTest() {
         RecentlyUsedList<String> list = new RecentlyUsedList<>();
         list.add("Item1");
         list.add("Item2");
