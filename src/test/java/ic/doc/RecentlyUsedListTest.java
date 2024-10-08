@@ -37,4 +37,17 @@ public class RecentlyUsedListTest {
         assertEquals("Item1", list.get(0));
         assertEquals("Item2", list.get(1));
     }
+
+    @Test
+    public void throwsInvalidIndexException() {
+        RecentlyUsedList<String> list = new RecentlyUsedList<>();
+        list.add("Item1");
+
+        try {
+            list.get(5); // Trying to access an invalid index
+            fail("Expected an IndexOutOfBoundsException to be thrown");
+        } catch (IndexOutOfBoundsException e) {
+            assertEquals("Invalid index", e.getMessage());
+        }
+    }
 }
