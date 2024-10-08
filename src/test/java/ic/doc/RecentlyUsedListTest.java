@@ -36,7 +36,7 @@ public class RecentlyUsedListTest {
     RecentlyUsedList<String> list = new RecentlyUsedList<>();
     list.add("Item1");
     list.add("Item2");
-    list.add("Item1"); // Re-adding "Item1" should move it to the front
+    list.add("Item1"); // Item1 should move to front
     assertEquals("Item1", list.get(0));
     assertEquals("Item2", list.get(1));
   }
@@ -46,7 +46,7 @@ public class RecentlyUsedListTest {
     RecentlyUsedList<String> list = new RecentlyUsedList<>();
     list.add("Item1");
     list.add("Item2");
-    list.add("Item3");
+    list.add("Item3"); // Becomes the most recent item
     assertEquals("Item3", list.get(0));
     assertEquals("Item2", list.get(1));
     assertEquals("Item1", list.get(2));
@@ -59,9 +59,9 @@ public class RecentlyUsedListTest {
 
     try {
       list.get(5); // Trying to access an invalid index
-      fail("Expected an IndexOutOfBoundsException to be thrown");
-    } catch (IndexOutOfBoundsException e) {
-      assertEquals("Invalid index", e.getMessage());
+      fail("Expected an IndexOutOfBoundsException");
+    } catch (IndexOutOfBoundsException err) {
+      assertEquals("Invalid index", err.getMessage());
     }
   }
 }
