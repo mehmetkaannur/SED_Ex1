@@ -2,7 +2,10 @@ package ic.doc;
 
 import org.junit.Test;
 
-import static junit.framework.TestCase.*;
+import static junit.framework.TestCase.assertEquals;
+import static junit.framework.TestCase.assertTrue;
+import static junit.framework.TestCase.assertFalse;
+import static junit.framework.TestCase.fail;
 
 public class RecentlyUsedListTest {
   @Test
