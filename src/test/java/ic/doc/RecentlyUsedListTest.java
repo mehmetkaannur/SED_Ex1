@@ -23,7 +23,7 @@ public class RecentlyUsedListTest {
   }
 
   @Test
-  public void lifoQueueTest() {
+  public void lastAddedItemIsFirstTest() {
     RecentlyUsedList<String> list = new RecentlyUsedList<>();
     list.add("Item1");
     list.add("Item2");
@@ -32,7 +32,7 @@ public class RecentlyUsedListTest {
   }
 
   @Test
-  public void duplicateMovesItemToTest() {
+  public void duplicateMovesItemToFrontTest() {
     RecentlyUsedList<String> list = new RecentlyUsedList<>();
     list.add("Item1");
     list.add("Item2");
