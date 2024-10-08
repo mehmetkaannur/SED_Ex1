@@ -27,4 +27,14 @@ public class RecentlyUsedListTest {
         assertEquals("Item2", list.get(0));
         assertEquals("Item1", list.get(1));
     }
+
+    @Test
+    public void duplicateMovesItemToFront() {
+        RecentlyUsedList<String> list = new RecentlyUsedList<>();
+        list.add("Item1");
+        list.add("Item2");
+        list.add("Item1"); // Re-adding "Item1" should move it to the front
+        assertEquals("Item1", list.get(0));
+        assertEquals("Item2", list.get(1));
+    }
 }
