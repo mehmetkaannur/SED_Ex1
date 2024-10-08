@@ -23,4 +23,11 @@ public class RecentlyUsedList<T> {
         return items.size();
     }
 
+    public T get(int index) {
+        if (index < 0 || index >= items.size()) {
+            throw new IndexOutOfBoundsException("Invalid index");
+        }
+        return items.get(index);
+    }
+
 }

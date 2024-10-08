@@ -18,4 +18,13 @@ public class RecentlyUsedListTest {
         assertFalse(list.isEmpty());
         assertEquals(1, list.size());
     }
+
+    @Test
+    public void lifoQueueTest() {
+        RecentlyUsedList<String> list = new RecentlyUsedList<>();
+        list.add("Item1");
+        list.add("Item2");
+        assertEquals("Item2", list.get(0));
+        assertEquals("Item1", list.get(1));
+    }
 }
