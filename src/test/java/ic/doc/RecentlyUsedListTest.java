@@ -42,7 +42,18 @@ public class RecentlyUsedListTest {
   }
 
   @Test
-  public void throwsInvalidIndexException() {
+  public void retrieveItemsInCorrectOrderTest() {
+    RecentlyUsedList<String> list = new RecentlyUsedList<>();
+    list.add("Item1");
+    list.add("Item2");
+    list.add("Item3");
+    assertEquals("Item3", list.get(0));
+    assertEquals("Item2", list.get(1));
+    assertEquals("Item1", list.get(2));
+  }
+
+  @Test
+  public void throwsInvalidIndexExceptionTest() {
     RecentlyUsedList<String> list = new RecentlyUsedList<>();
     list.add("Item1");
 
